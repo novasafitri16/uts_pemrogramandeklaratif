@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPath - Platform Belajar Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F5F3FF;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: white;
+      box-shadow: 0 2px 16px rgba(139, 124, 246, 0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #6D5CE8;
+    }
+
+    .logo span {
+      color: #F4ABBA;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #718096;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: #EDE9FE;
+      color: #6D5CE8;
+    }
+
+    .btn-nav {
+      background: #8B7CF6 !important;
+      color: white !important;
+      padding: 0.5rem 1.2rem !important;
+      box-shadow: 0 4px 12px rgba(139, 124, 246, 0.4);
+    }
+
+    .container {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 3rem;
+      gap: 2rem;
+    }
+
+    .hero-left {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #2D3748;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: #8B7CF6;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: #718096;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #8B7CF6;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      margin-right: 1rem;
+      box-shadow: 0 6px 20px rgba(139, 124, 246, 0.4);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid #8B7CF6;
+      color: #8B7CF6;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #6D5CE8;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #718096;
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .gallery-section {
+      padding: 2rem 3rem;
+      background: white;
+      text-align: center;
+    }
+
+    .gallery-section h2 {
+      color: #6D5CE8;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .gallery-grid {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .gallery-card {
+      flex: 1;
+      min-width: 250px;
+      background: #F5F3FF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .gallery-card h3 {
+      padding: 1rem 1rem 0.5rem;
+      color: #2D3748;
+    }
+
+    .gallery-card p {
+      padding: 0 1rem 1rem;
+      color: #718096;
+      font-size: 0.85rem;
+    }
+
+    .features-strip {
+      display: flex;
+      background: white;
+      padding: 1rem 3rem;
+      gap: 1rem;
+      border-top: 1px solid #EDE9FE;
+    }
+
+    .feat-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #F5F3FF;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: #6D5CE8;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 0.8rem;
+      font-size: 0.78rem;
+      margin-top: auto;
+    }
+
+    footer span {
+      color: #FFD3B6;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Edu<span>Path</span></div>
+  <ul>
+    <li><a href="index.html" class="active">Beranda</a></li>
+    <li><a href="produk.html">Program</a></li>
+    <li><a href="fitur.html">Fitur</a></li>
+    <li><a href="testimoni.html">Testimoni</a></li>
+    <li><a href="registrasi.html" class="btn-nav">Daftar Sekarang</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="badge">🏆 Platform Belajar #1 di Indonesia</div>
+      <h1 class="hero-title">Belajar Lebih <span>Cerdas</span>,<br>Raih Impianmu!</h1>
+      <p class="hero-desc">EduPath adalah platform belajar online interaktif dengan 
+        ribuan video pembelajaran, latihan soal, dan bimbingan langsung dari guru terbaik Indonesia.</p>
+      <a href="registrasi.html" class="btn-primary">🚀 Mulai Gratis</a>
+      <a href="produk.html" class="btn-outline">Pelajari Lebih Lanjut</a>
+      <div class="stats">
+        <div><div class="stat-num">50K+</div><div class="stat-label">Siswa Aktif</div></div>
+        <div><div class="stat-num">500+</div><div class="stat-label">Materi Pelajaran</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Tingkat Kepuasan</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="gmbr_cover.jpeg" alt="Students learning together" class="hero-image">
+    </div>
+  </div>
+
+  <div class="gallery-section">
+    <h2>Suasana Belajar di EduPath</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="gmbr_bf.jpeg" alt="Belajar online dengan laptop">
+        <h3>Belajar Fleksibel</h3>
+        <p>Akses materi kapan saja dan di mana saja melalui laptop atau smartphone.
+          Nikmati pengalaman belajar yang praktis, efisien, dan sesuai dengan jadwal.
+        </p>
+      </div>
+      <div class="gallery-card">
+        <img src="gmbr_bb.jpeg" alt="Mahasiswa belajar bersama">
+        <h3>Belajar Bersama</h3>
+        <p>Diskusi dan kolaborasi dengan sesama siswa dari seluruh Indonesia.
+          Tingkat pemahaman melalui belajar bersama dan berbagi pengetahuan.
+        </p>
+      </div>
+      <div class="gallery-card">
+        <img src="gmbr_bg3.jpeg" alt="Guru mengajar">
+        <h3>Bimbingan Guru</h3>
+        <p>Konsultasi langsung dengan guru berpengalaman di bidangnya.
+          Dapatkan penjelasan yang lebih mudah mendalam dan solusi atas kesulihatan belajarmu.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-strip">
+    <div class="feat-item">📹 Video HD Interaktif</div>
+    <div class="feat-item">📝 Ribuan Soal Latihan</div>
+    <div class="feat-item">👨‍🏫 Guru Berpengalaman</div>
+    <div class="feat-item">📊 Laporan Progress</div>
+    <div class="feat-item">🏅 Sertifikat Digital</div>
+  </div>
+
+  <footer>&copy; 2026 <span>EduPath</span> — Platform Belajar Online Terbaik Indonesia. Semua Hak Dilindungi.</footer>
+</div>
+
+</body>
+</html>

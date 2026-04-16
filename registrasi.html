@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPath - Daftar Sekarang</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F5F3FF;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: white;
+      box-shadow: 0 2px 16px rgba(139, 124, 246, 0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #6D5CE8;
+    }
+
+    .logo span {
+      color: #F4ABBA;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #718096;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+    }
+
+    nav a:hover, nav a.active {
+      background: #EDE9FE;
+      color: #6D5CE8;
+    }
+
+    .btn-nav {
+      background: #8B7CF6 !important;
+      color: white !important;
+      padding: 0.5rem 1.2rem !important;
+    }
+
+    .container {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #EDE9FE, #D9F5EC);
+    }
+
+    .page-header .tag {
+      display: inline-block;
+      background: #8B7CF6;
+      color: white;
+      padding: 0.25rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+    }
+
+    .page-header h1 {
+      color: #6D5CE8;
+      margin-top: 0.5rem;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .info-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #6D5CE8, #8B7CF6);
+      border-radius: 20px;
+      padding: 1.5rem;
+      color: white;
+    }
+
+    .info-panel h3 {
+      margin-bottom: 1rem;
+    }
+
+    .benefit-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .benefit-list li {
+      margin: 0.5rem 0;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .form-panel {
+      flex: 1.5;
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .form-panel h2 {
+      color: #6D5CE8;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 2px solid #EDE9FE;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      background: #F5F3FF;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #8B7CF6;
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+    }
+
+    footer {
+      background: #6D5CE8;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 0.8rem;
+      font-size: 0.78rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Edu<span>Path</span></div>
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="produk.html">Produk</a></li>
+    <li><a href="fitur.html">Fitur</a></li>
+    <li><a href="testimoni.html">Testimoni</a></li>
+    <li><a href="registrasi.html" class="btn-nav active">Daftar Sekarang</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="tag">📝 DAFTAR SEKARANG</div>
+    <h1>Mulai Perjalanan Belajarmu</h1>
+    <p>Isi formulir di bawah untuk membuat akun EduPath</p>
+  </div>
+
+  <div class="content">
+    <div class="info-panel">
+      <h3>✨ Kenapa pilih EduPath?</h3>
+      <ul class="benefit-list">
+        <li>🎓 Akses ribuan video pembelajaran</li>
+        <li>🤖 Latihan soal berbasis AI</li>
+        <li>👨‍🏫 Konsultasi dengan guru ahli</li>
+        <li>📊 Laporan progress lengkap</li>
+        <li>🏅 Sertifikat digital resmi</li>
+      </ul>
+      <div class="promo-badge">🔥 Promo: Diskon 50% untuk 100 pendaftar pertama!</div>
+    </div>
+
+    <div class="form-panel">
+      <h2>Formulir Pendaftaran</h2>
+      <p style="margin-bottom:1rem; color:#718096;">Isi data diri kamu dengan benar</p>
+
+     <form action="#">
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nomor WhatsApp</label>
+      <input type="tel" id="wa">
+    </div>
+
+    <div class="form-group">
+      <label>Kota Domisili</label>
+      <input type="text" id="kota">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Jenjang Pendidikan</label>
+      <select id="jenjang">
+        <option value="">Pilih jenjang</option>
+        <option>SMP</option>
+        <option>SMA</option>
+        <option>Mahasiswa</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Pilih Paket</label>
+      <select id="paket">
+        <option value="">Pilih paket</option>
+        <option>Uji Coba 7 Hari (Rp 0)</option>
+        <option>Basic (Rp 99.000)</option>
+        <option>Premium (Rp 199.000)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Catatan (Opsional)</label>
+    <textarea rows="2"></textarea>
+  </div>
+
+  <div class="checkbox-group">
+    <input type="checkbox" id="agree">
+    <label>Saya menyetujui Syarat & Ketentuan yang berlaku</label>
+  </div>
+
+  <button type="submit" class="btn-submit" onclick="return validasiForm()">🚀 Daftar Sekarang</button>
+</form>
+    </div>
+  </div>
+
+ <footer>&copy; 2026 EduPath — Platform Belajar Online Terbaik Indonesia</footer>
+</div>
+
+<div class="signature">
+    Nova Safitri | 110123016
+</div>
+</body>
+</html>
+
+<script>
+function validasiForm() {
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let wa = document.getElementById("wa").value;
+    let kota = document.getElementById("kota").value;
+    let jenjang = document.getElementById("jenjang").value;
+    let paket = document.getElementById("paket").value;
+    let checkbox = document.getElementById("agree");
+
+    // CEK INPUT KOSONG
+    if (nama === "" || email === "" || wa === "" || kota === "" || jenjang === "" || paket === "") {
+        Swal.fire({
+            icon: 'error',
+            title: 'Ops!',
+            text: 'Semua data wajib diisi!'
+        });
+        return false;
+    }
+
+    // CEK CHECKBOX
+    if (!checkbox.checked) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Perhatian!',
+            text: 'Kamu harus menyetujui syarat & ketentuan!'
+        });
+        return false;
+    }
+
+    // JIKA SEMUA BENAR
+    Swal.fire({
+        icon: 'success',
+        title: 'Berhasil!',
+        text: 'Pendaftaran berhasil 🎉'
+    });
+
+    return false;
+}
+</script>
+</body>
+</html>
